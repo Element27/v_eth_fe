@@ -9,11 +9,16 @@ import {
   Cell,
   Tooltip,
   ResponsiveContainer,
+  PieLabelRenderProps
 } from "recharts";
 
-interface Result {
-  option: string;
-  votes: number;
+// interface Result {
+//   option: string;
+//   votes: number;
+// }
+interface PieLabelProps {
+  name: string;
+  percent?: number;
 }
 
 const COLORS = ["#2563EB", "#F97316", "#10B981", "#6B7280"];
@@ -67,8 +72,8 @@ export default function VoteResultPage() {
                   cy="50%"
                   outerRadius={100}
                   dataKey="value"
-                  label={({ name, percent }: any) =>
-                    `${name} ${((Number(percent) || 0) * 100).toFixed(0)}%`
+                  label={({ name, percent }: PieLabelRenderProps) =>
+                    `${name ?? "Unknown"} ${((Number(percent) || 0) * 100).toFixed(0)}%`
                   }
                 >
                   {data.map((_, index) => (

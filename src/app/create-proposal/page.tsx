@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { ethers } from "ethers";
+// import { ethers } from "ethers";
 // import { getProviderAndSigner } from "@/utils/ethersConfig";
 // import AdminFundedVoting from "@/lib/contracts/AdminFundedVoting.json";
 // import SelToken from "@/lib/contracts/SelToken.json";
 
-const CONTRACT_ADDRESS = "0xYourVotingContractAddress";
-const TOKEN_ADDRESS = "0xYourSelTokenAddress";
+// const CONTRACT_ADDRESS = "0xYourVotingContractAddress";
+// const TOKEN_ADDRESS = "0xYourSelTokenAddress";
 
 export default function CreateProposal() {
   const [funder, setFunder] = useState("");
@@ -16,8 +16,11 @@ export default function CreateProposal() {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [expectedVotes, setExpectedVotes] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState("");
+  const [loading, _setLoading] = useState(false);
+  const [message, _setMessage] = useState("");
+
+  // setLoading(false)
+  // setMessage(false)
 
   // const handleCreateProposal = async () => {
   //   try {
